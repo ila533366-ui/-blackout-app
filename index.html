@@ -8,76 +8,63 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { background: #141414; color: #fff; padding-bottom: 40px; }
-    .hero { background: #000; padding: 22px 16px 18px; border-bottom: 1px solid #262626; }
-    .logo-box { display: flex; align-items: center; gap: 12px; }
-    .logo-circle { width: 52px; height: 52px; border-radius: 50%; background: #000; border: 1.5px solid #333; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; }
+    .hero { background: #000; padding: 20px 16px; border-bottom: 1px solid #262626; display: flex; align-items: center; gap: 12px; }
+    .logo-circle { width: 50px; height: 50px; border-radius: 50%; background: #000; border: 1.5px solid #333; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; }
     .logo-circle span { color: #e51923; }
-    .brand-title { font-size: 21px; font-weight: 800; }
+    .brand-title { font-size: 20px; font-weight: 800; }
     .brand-address { color: #8e8e93; font-size: 13px; margin-top: 2px; }
     .container { padding: 16px; }
-    .menu-step { background: #1e1e1e; border-radius: 14px; padding: 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border: 1px solid #2a2a2a; }
+    .menu-step { background: #1e1e1e; border-radius: 14px; padding: 15px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border: 1px solid #2a2a2a; }
     .step-left { display: flex; align-items: center; gap: 12px; }
-    .step-icon { width: 38px; height: 38px; border-radius: 50%; background: #2c2c2e; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-    .step-label { font-size: 16px; font-weight: 600; }
+    .step-icon { width: 36px; height: 36px; border-radius: 50%; background: #2c2c2e; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .step-label { font-size: 15px; font-weight: 600; }
     .step-value { font-size: 13px; color: #e51923; margin-top: 2px; font-weight: 500; }
-    .arrow { color: #8e8e93; font-size: 20px; }
     .screen { display: none; padding: 16px; }
     .screen.active { display: block; }
-    .back-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; cursor: pointer; font-size: 18px; font-weight: 700; }
-    .back-btn { background: #262626; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-    .master-card { background: #1e1e1e; border-radius: 14px; padding: 14px; margin-bottom: 10px; border: 1.5px solid #2a2a2a; cursor: pointer; }
-    .master-card.selected { border-color: #e51923; background: rgba(229, 25, 35, 0.08); }
-    .master-top { display: flex; align-items: center; gap: 12px; }
-    .avatar { width: 46px; height: 46px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #e51923; }
-    .master-name { font-size: 16px; font-weight: 700; }
-    .master-role { font-size: 13px; color: #9e9e9e; margin-top: 2px; }
-    .stars { color: #f5a623; font-size: 12px; margin-top: 4px; }
-    .service-card { background: #1e1e1e; border-radius: 14px; padding: 14px; margin-bottom: 10px; border: 1.5px solid #2a2a2a; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; }
-    .service-card.selected { border-color: #e51923; background: rgba(229, 25, 35, 0.08); }
-    .service-name { font-size: 15px; font-weight: 700; }
-    .service-desc { font-size: 12px; color: #8e8e93; margin-top: 4px; line-height: 1.35; }
-    .service-price { font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap; }
-    .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 20px; text-align: center; }
-    .day-item { padding: 8px 0; border-radius: 10px; cursor: pointer; background: #1e1e1e; }
-    .day-name { font-size: 11px; color: #8e8e93; margin-bottom: 4px; }
-    .day-num { font-size: 14px; font-weight: 700; }
+    .back-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; cursor: pointer; font-size: 18px; font-weight: 700; }
+    .back-btn { background: #262626; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .card { background: #1e1e1e; border-radius: 14px; padding: 14px; margin-bottom: 10px; border: 1.5px solid #2a2a2a; cursor: pointer; }
+    .card.selected { border-color: #e51923; background: rgba(229, 25, 35, 0.08); }
+    .row { display: flex; align-items: center; gap: 12px; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #e51923; }
+    .sub { font-size: 12px; color: #8e8e93; margin-top: 3px; }
+    .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 18px; text-align: center; }
+    .day-item { padding: 8px 0; border-radius: 10px; cursor: pointer; background: #1e1e1e; font-size: 13px; font-weight: 700; }
+    .day-item small { display: block; font-size: 10px; color: #8e8e93; font-weight: 400; margin-bottom: 3px; }
     .day-item.selected { background: #e51923; }
-    .day-item.selected .day-name { color: #fff; }
-    .time-group-title { font-size: 15px; font-weight: 700; margin: 16px 0 10px; color: #e5e5ea; }
-    .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .time-btn { background: #262626; border: 1px solid #333; color: #fff; padding: 11px 0; border-radius: 10px; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .time-btn.selected { background: #e51923; border-color: #e51923; }
+    .day-item.selected small { color: #fff; }
+    .t-title { font-size: 14px; font-weight: 700; margin: 14px 0 8px; color: #ccc; }
+    .t-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .t-btn { background: #262626; border: 1px solid #333; color: #fff; padding: 10px 0; border-radius: 10px; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .t-btn.selected { background: #e51923; border-color: #e51923; }
     input { width: 100%; background: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 14px; color: #fff; font-size: 15px; margin-bottom: 10px; outline: none; }
-    input:focus { border-color: #e51923; }
-    .red-btn { width: 100%; background: #e51923; color: #fff; border: none; border-radius: 12px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-    .red-btn:disabled { opacity: 0.6; }
+    .red-btn { width: 100%; background: #e51923; color: #fff; border: none; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 6px; }
   </style>
 </head>
 <body>
   <div id="mainScreen" class="screen active" style="padding:0;">
     <div class="hero">
-      <div class="logo-box">
-        <div class="logo-circle">BL<span>K</span></div>
-        <div>
-          <div class="brand-title">BLACKOUT Барбершоп</div>
-          <div class="brand-address">Центральный проспект, 15</div>
-        </div>
+      <div class="logo-circle">BL<span>K</span></div>
+      <div>
+        <div class="brand-title">BLACKOUT Барбершоп</div>
+        <div class="brand-address">Центральный проспект, 15</div>
       </div>
     </div>
     <div class="container">
       <div class="menu-step" onclick="openScreen('masterScreen')">
         <div class="step-left"><div class="step-icon">💈</div><div><div class="step-label">Выбор Мастера</div><div class="step-value" id="chosenMaster">Не выбран</div></div></div>
-        <div class="arrow">›</div>
+        <span style="color:#8e8e93">›</span>
       </div>
       <div class="menu-step" onclick="openScreen('serviceScreen')">
         <div class="step-left"><div class="step-icon">✂️</div><div><div class="step-label">Выбор Услуги</div><div class="step-value" id="chosenService">Не выбрана</div></div></div>
-        <div class="arrow">›</div>
+        <span style="color:#8e8e93">›</span>
       </div>
       <div class="menu-step" onclick="openScreen('timeScreen')">
         <div class="step-left"><div class="step-icon">📅</div><div><div class="step-label">Выбор Даты и Времени</div><div class="step-value" id="chosenTime">Не выбрано</div></div></div>
-        <div class="arrow">›</div>
+        <span style="color:#8e8e93">›</span>
       </div>
-      <div style="margin-top: 20px;">
+      <div style="margin-top: 18px;">
         <input type="text" id="nameInput" placeholder="Ваше имя">
         <input type="tel" id="phoneInput" placeholder="+7 (___) ___-__-__">
         <button class="red-btn" id="submitBtn" onclick="sendBooking()">Записаться онлайн</button>
@@ -87,118 +74,68 @@
 
   <div id="masterScreen" class="screen">
     <div class="back-bar" onclick="openScreen('mainScreen')"><div class="back-btn">‹</div> Выбор Мастера</div>
-    <div class="master-card" onclick="selectMaster('Иван (Старший барбер)', this)">
-      <div class="master-top"><div class="avatar">И</div><div><div class="master-name">Иван</div><div class="master-role">Старший барбер • Стрижка от 1 700 ₽</div><div class="stars">★★★★★ <span style="color:#8e8e93">69 отзывов</span></div></div></div>
-    </div>
-    <div class="master-card" onclick="selectMaster('Александр (Барбер)', this)">
-      <div class="master-top"><div class="avatar">А</div><div><div class="master-name">Александр</div><div class="master-role">Барбер • Стрижка от 1 600 ₽</div><div class="stars">★★★★★ <span style="color:#8e8e93">21 отзыв</span></div></div></div>
-    </div>
-    <div class="master-card" onclick="selectMaster('Эмануил (Барбер)', this)">
-      <div class="master-top"><div class="avatar">Э</div><div><div class="master-name">Эмануил</div><div class="master-role">Барбер • Стрижка от 1 400 ₽</div><div class="stars">★★★★★ <span style="color:#8e8e93">7 отзывов</span></div></div></div>
-    </div>
+    <div class="card row" onclick="pickMaster('Иван (Старший барбер)', this)"><div class="avatar">И</div><div><b>Иван</b><div class="sub">Старший барбер • от 1 700 ₽</div></div></div>
+    <div class="card row" onclick="pickMaster('Александр (Барбер)', this)"><div class="avatar">А</div><div><b>Александр</b><div class="sub">Барбер • от 1 600 ₽</div></div></div>
+    <div class="card row" onclick="pickMaster('Эмануил (Барбер)', this)"><div class="avatar">Э</div><div><b>Эмануил</b><div class="sub">Барбер • от 1 400 ₽</div></div></div>
   </div>
 
   <div id="serviceScreen" class="screen">
     <div class="back-bar" onclick="openScreen('mainScreen')"><div class="back-btn">‹</div> Выбор Услуги</div>
-    <div class="service-card" onclick="selectService('Мужская стрижка (1 600 ₽)', this)">
-      <div><div class="service-name">Мужская стрижка</div><div class="service-desc">1 ч • Индивидуальная стрижка с учётом формы головы и типа волос</div></div>
-      <div class="service-price">1 600 ₽</div>
-    </div>
-    <div class="service-card" onclick="selectService('Стрижка машинкой (1 400 ₽)', this)">
-      <div><div class="service-name">Стрижка машинкой</div><div class="service-desc">1 ч • Аккуратная короткая стрижка, насадки и окантовка</div></div>
-      <div class="service-price">1 400 ₽</div>
-    </div>
-    <div class="service-card" onclick="selectService('Детская стрижка до 7 лет (1 600 ₽)', this)">
-      <div><div class="service-name">Детская стрижка [до 7 лет]</div><div class="service-desc">30 мин • Стрижка для детей младшего возраста</div></div>
-      <div class="service-price">1 600 ₽</div>
-    </div>
-    <div class="service-card" onclick="selectService('Моделирование бороды PREMIUM (2 600 ₽)', this)">
-      <div><div class="service-name">Моделирование бороды [PREMIUM]</div><div class="service-desc">1 ч • Расширенная процедура с распариванием и опасной бритвой</div></div>
-      <div class="service-price">2 600 ₽</div>
-    </div>
+    <div class="card between" onclick="pickService('Мужская стрижка (1 600 ₽)', this)"><div><b>Мужская стрижка</b><div class="sub">1 ч • Индивидуальная стрижка</div></div><b>1 600 ₽</b></div>
+    <div class="card between" onclick="pickService('Стрижка машинкой (1 400 ₽)', this)"><div><b>Стрижка машинкой</b><div class="sub">1 ч • Насадки и окантовка</div></div><b>1 400 ₽</b></div>
+    <div class="card between" onclick="pickService('Детская стрижка до 7 лет (1 600 ₽)', this)"><div><b>Детская стрижка [до 7 лет]</b><div class="sub">30 мин • Для детей</div></div><b>1 600 ₽</b></div>
+    <div class="card between" onclick="pickService('Моделирование бороды PREMIUM (2 600 ₽)', this)"><div><b>Моделирование бороды [PREMIUM]</b><div class="sub">1 ч • Распаривание и бритва</div></div><b>2 600 ₽</b></div>
   </div>
 
   <div id="timeScreen" class="screen">
     <div class="back-bar" onclick="openScreen('mainScreen')"><div class="back-btn">‹</div> Декабрь 2026</div>
     <div class="week-strip">
-      <div class="day-item selected" onclick="selectDay('22 дек (Вт)', this)"><div class="day-name">Вт</div><div class="day-num">22</div></div>
-      <div class="day-item" onclick="selectDay('23 дек (Ср)', this)"><div class="day-name">Ср</div><div class="day-num">23</div></div>
-      <div class="day-item" onclick="selectDay('24 дек (Чт)', this)"><div class="day-name">Чт</div><div class="day-num">24</div></div>
-      <div class="day-item" onclick="selectDay('25 дек (Пт)', this)"><div class="day-name">Пт</div><div class="day-num">25</div></div>
-      <div class="day-item" onclick="selectDay('26 дек (Сб)', this)"><div class="day-name">Сб</div><div class="day-num">26</div></div>
-      <div class="day-item" onclick="selectDay('27 дек (Вс)', this)"><div class="day-name">Вс</div><div class="day-num">27</div></div>
+      <div class="day-item selected" onclick="pickDay('22 дек (Вт)', this)"><small>Вт</small>22</div>
+      <div class="day-item" onclick="pickDay('23 дек (Ср)', this)"><small>Ср</small>23</div>
+      <div class="day-item" onclick="pickDay('24 дек (Чт)', this)"><small>Чт</small>24</div>
+      <div class="day-item" onclick="pickDay('25 дек (Пт)', this)"><small>Пт</small>25</div>
+      <div class="day-item" onclick="pickDay('26 дек (Сб)', this)"><small>Сб</small>26</div>
+      <div class="day-item" onclick="pickDay('27 дек (Вс)', this)"><small>Вс</small>27</div>
+      <div class="day-item" onclick="pickDay('28 дек (Пн)', this)"><small>Пн</small>28</div>
+    </div>
+    <div class="t-title">Утро</div>
+    <div class="t-grid">
+      <div class="t-btn" onclick="pickTime('10:00', this)">10:00</div>
+      <div class="t-btn" onclick="pickTime('10:30', this)">10:30</div>
+      <div class="t-btn" onclick="pickTime('11:00', this)">11:00</div>
+      <div class="t-btn" onclick="pickTime('11:30', this)">11:30</div>
+    </div>
+    <div class="t-title">День</div>
+    <div class="t-grid">
+      <div class="t-btn" onclick="pickTime('12:00', this)">12:00</div>
+      <div class="t-btn" onclick="pickTime('13:00', this)">13:00</div>
+      <div class="t-btn" onclick="pickTime('14:30', this)">14:30</div>
+      <div class="t-btn" onclick="pickTime('15:00', this)">15:00</div>
+      <div class="t-btn" onclick="pickTime('16:00', this)">16:00</div>
+      <div class="t-btn" onclick="pickTime('17:00', this)">17:00</div>
     </div>
   </div>
 
   <script>
-    const TELEGRAM_BOT_TOKEN = '9016028309:AAHuO2_GucYmg3pphLnf_zvRUtWnCwl4hus';
-    const TELEGRAM_CHAT_ID = '5409771562';
-    let selectedMaster = '';
-    let selectedService = '';
-    let selectedTime = '';
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
+    let s = { m: '', srv: '', d: '22 дек (Вт)', t: '' };
 
     function openScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
       document.getElementById(id).classList.add('active');
     }
-
-    function selectMaster(name, el) {
-      document.querySelectorAll('#masterScreen .master-card').forEach(c => c.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedMaster = name;
-      document.getElementById('chosenMaster').textContent = name;
-      openScreen('mainScreen');
+    function pickMaster(v, el) {
+      s.m = v; document.getElementById('chosenMaster').innerText = v;
+      document.querySelectorAll('#masterScreen .card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected'); openScreen('mainScreen');
     }
-
-    function selectService(name, el) {
-      document.querySelectorAll('#serviceScreen .service-card').forEach(c => c.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedService = name;
-      document.getElementById('chosenService').textContent = name;
-      openScreen('mainScreen');
+    function pickService(v, el) {
+      s.srv = v; document.getElementById('chosenService').innerText = v;
+      document.querySelectorAll('#serviceScreen .card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected'); openScreen('mainScreen');
     }
-
-    function selectDay(day, el) {
+    function pickDay(v, el) {
+      s.d = v;
       document.querySelectorAll('.day-item').forEach(d => d.classList.remove('selected'));
       el.classList.add('selected');
-    }
-
-    function selectTime(time, el) {
-      document.querySelectorAll('.time-btn').forEach(t => t.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedTime = time;
-      document.getElementById('chosenTime').textContent = time;
-      openScreen('mainScreen');
-    }
-
-    function sendBooking() {
-      const name = document.getElementById('nameInput').value.trim();
-      const phone = document.getElementById('phoneInput').value.trim();
-
-      if (!name || !phone) {
-        alert('Пожалуйста, введите имя и телефон');
-        return;
-      }
-      if (!selectedMaster || !selectedService || !selectedTime) {
-        alert('Пожалуйста, выберите мастера, услугу и время');
-        return;
-      }
-
-      const message = `Новая запись:%0A👤 Имя: ${name}%0A📞 Телефон: ${phone}%0A💈 Мастер: ${selectedMaster}%0A✂️ Услуга: ${selectedService}%0A📅 Время: ${selectedTime}`;
-
-      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${message}`;
-
-      fetch(url)
-        .then(res => res.json())
-        .then(data => {
-          if (data.ok) {
-            alert('Запись успешно отправлена!');
-          } else {
-            alert('Ошибка отправки. Попробуйте ещё раз.');
-          }
-        })
-        .catch(() => alert('Ошибка сети. Попробуйте ещё раз.'));
-    }
-  </script>
-</body>
-</html>
