@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>BLACKOUT Барбершоп</title>
+  <script src="https://telegram.org"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { background: #141414; color: #fff; padding-bottom: 40px; }
@@ -127,33 +128,14 @@
       <div class="day-item" onclick="selectDay('26 дек (Сб)', this)"><div class="day-name">Сб</div><div class="day-num">26</div></div>
       <div class="day-item" onclick="selectDay('27 дек (Вс)', this)"><div class="day-name">Вс</div><div class="day-num">27</div></div>
     </div>
-    <div class="time-group-title">Утро</div>
-    <div class="time-grid">
-      <div class="time-btn" onclick="selectTime('10:00', this)">10:00</div>
-      <div class="time-btn" onclick="selectTime('11:00', this)">11:00</div>
-      <div class="time-btn" onclick="selectTime('12:00', this)">12:00</div>
-    </div>
-    <div class="time-group-title">День</div>
-    <div class="time-grid">
-      <div class="time-btn" onclick="selectTime('13:00', this)">13:00</div>
-      <div class="time-btn" onclick="selectTime('14:00', this)">14:00</div>
-      <div class="time-btn" onclick="selectTime('15:00', this)">15:00</div>
-    </div>
-    <div class="time-group-title">Вечер</div>
-    <div class="time-grid">
-      <div class="time-btn" onclick="selectTime('16:00', this)">16:00</div>
-      <div class="time-btn" onclick="selectTime('17:00', this)">17:00</div>
-      <div class="time-btn" onclick="selectTime('18:00', this)">18:00</div>
-    </div>
   </div>
 
   <script>
     const TELEGRAM_BOT_TOKEN = '9016028309:AAHuO2_GucYmg3pphLnf_zvRUtWnCwl4hus';
-    const TELEGRAM_CHAT_ID = 'ВСТАВЬТЕ_CHAT_ID'; // ← замените на ваш chat_id
+    const TELEGRAM_CHAT_ID = '5409771562'
 
     let selectedMaster = '';
     let selectedService = '';
-    let selectedDate = '22 дек (Вт)';
     let selectedTime = '';
 
     function openScreen(id) {
@@ -180,14 +162,13 @@
     function selectDay(day, el) {
       document.querySelectorAll('.day-item').forEach(d => d.classList.remove('selected'));
       el.classList.add('selected');
-      selectedDate = day;
     }
 
     function selectTime(time, el) {
       document.querySelectorAll('.time-btn').forEach(t => t.classList.remove('selected'));
       el.classList.add('selected');
       selectedTime = time;
-      document.getElementById('chosenTime').textContent = selectedDate + ', ' + time;
+      document.getElementById('chosenTime').textContent = time;
       openScreen('mainScreen');
     }
 
@@ -204,9 +185,9 @@
         return;
       }
 
-      const text = `Новая запись:%0A👤 Имя: ${encodeURIComponent(name)}%0A📞 Телефон: ${encodeURIComponent(phone)}%0A💈 Мастер: ${encodeURIComponent(selectedMaster)}%0A✂️ Услуга: ${encodeURIComponent(selectedService)}%0A📅 Дата и время: ${encodeURIComponent(selectedDate + ', ' + selectedTime)}`;
+      const message = `Новая запись:%0A👤 Имя: ${name}%0A📞 Телефон: ${phone}%0A💈 Мастер: ${selectedMaster}%0A✂️ Услуга: ${selectedService}%0A📅 Время: ${selectedTime}`;
 
-      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${text}`;
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${message}`;
 
       fetch(url)
         .then(res => res.json())
@@ -214,7 +195,7 @@
           if (data.ok) {
             alert('Запись успешно отправлена!');
           } else {
-            alert('Ошибка отправки: ' + (data.description || 'неизвестная ошибка'));
+            alert('Ошибка отправки. Попробуйте ещё раз.');
           }
         })
         .catch(() => alert('Ошибка сети. Попробуйте ещё раз.'));
